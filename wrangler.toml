@@ -1,5 +1,8 @@
 name = "yomi-theme-website"
 compatibility_date = "2026-12-29"
+routes = [
+  { pattern = "theme.yomilab.app", custom_domain = true }
+]
 
 # Cloudflare runs `npx wrangler deploy` on this project (Workers static assets).
 [assets]
