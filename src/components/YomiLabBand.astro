@@ -1,0 +1,33 @@
+---
+import { YOMI_LAB_APPS } from '../copy';
+
+interface Props {
+  heading?: string;
+  lead?: string;
+}
+
+const {
+  heading = 'More reading tools from Yomi Lab',
+  lead = 'Yomi Theme is part of a local-only reading suite — feed reading, highlight collecting, and long-form notes that work cleanly together.',
+} = Astro.props;
+---
+
+<section class="band" aria-labelledby="yomi-lab-heading">
+  <div class="band-head">
+    <p class="eyebrow">Yomi Lab</p>
+    <h2 id="yomi-lab-heading">{heading}</h2>
+    <p>{lead}</p>
+  </div>
+  <div class="lab-grid">
+    {YOMI_LAB_APPS.map((app) => (
+      <a class="lab-card" href={app.href}>
+        <div class="lab-card-head">
+          <h3>{app.name}</h3>
+          <span class="lab-host">{app.host}</span>
+        </div>
+        <p class="lab-tagline">{app.tagline}</p>
+        <p class="lab-desc">{app.description}</p>
+      </a>
+    ))}
+  </div>
+</section>

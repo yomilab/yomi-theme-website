@@ -1,0 +1,155 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProductShot from '../ProductShot.astro';
+import YomiLabBand from '../YomiLabBand.astro';
+import {
+  HOME_PILLARS,
+  META,
+  OBSIDIAN_FAQ,
+  OBSIDIAN_INSTALL_STEPS,
+  OBSIDIAN_PALETTE,
+  OBSIDIAN_REPO_URL,
+  OBSIDIAN_STORE_URL,
+  SITE_ORIGIN,
+} from '../../copy';
+import {
+  obsidianGuideJsonLd,
+  obsidianThemeJsonLd,
+  organizationJsonLd,
+  websiteJsonLd,
+} from '../../lib/structuredData';
+import darkShot from '../../assets/shots/yomi-reading-dark.png';
+import lightShot from '../../assets/shots/yomi-reading-light.png';
+
+const site = Astro.site ?? SITE_ORIGIN;
+const url = new URL(META.obsidian.canonicalPath, site).href;
+const [darkWebp, lightWebp] = await Promise.all([
+  getImage({ src: darkShot, width: 1280, format: 'webp' }),
+  getImage({ src: lightShot, width: 1280, format: 'webp' }),
+]);
+const screenshots = [
+  new URL(darkWebp.src, site).href,
+  new URL(lightWebp.src, site).href,
+];
+const jsonLd = [
+  ...obsidianGuideJsonLd({ url, faq: OBSIDIAN_FAQ }),
+  obsidianThemeJsonLd({ screenshots }),
+  websiteJsonLd(),
+  organizationJsonLd(),
+];
+---
+
+<Base page="obsidian" jsonLd={jsonLd}>
+  <main id="content">
+    <section class="intro">
+      <p class="eyebrow">Obsidian Community Theme · Free &amp; MIT</p>
+      <h1>Yomi Reading for <em>Obsidian</em>.</h1>
+      <p class="lead">
+        A quiet, pure black-and-white Obsidian theme built for long-form reading — pairing a frosted translucent macOS sidebar with a solid, narrow centered page.
+      </p>
+      <div class="actions">
+        <a class="btn-primary" href={OBSIDIAN_STORE_URL} target="_blank" rel="noreferrer">Open in Obsidian Store</a>
+        <a class="btn-secondary" href={OBSIDIAN_REPO_URL} target="_blank" rel="noreferrer">Source on GitHub</a>
+        <a class="text-link" href="/">All Yomi Themes</a>
+      </div>
+    </section>
+
+    <section class="shot-pair" aria-label="Yomi Reading dark and light previews">
+      <ProductShot
+        class="shot-obsidian-dark"
+        src={darkShot}
+        alt="Yomi Reading Obsidian theme in pure black dark mode with translucent sidebar and centered narrow English prose"
+        caption="Dark mode"
+        eager
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 740px) calc(100vw - 40px), 448px"
+      />
+      <ProductShot
+        class="shot-obsidian-light"
+        src={lightShot}
+        alt="Yomi Reading Obsidian theme in pure white light mode with translucent sidebar and centered narrow English prose"
+        caption="Light mode"
+        eager={false}
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 740px) calc(100vw - 40px), 448px"
+      />
+    </section>
+
+    <section class="band" aria-labelledby="experience-heading">
+      <div class="band-head">
+        <p class="eyebrow">Reading experience</p>
+        <h2 id="experience-heading">Built so the interface disappears</h2>
+      </div>
+      <ul class="pillar-grid">
+        {HOME_PILLARS.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="band" aria-labelledby="palette-heading">
+      <div class="band-head">
+        <p class="eyebrow">Color palette</p>
+        <h2 id="palette-heading">Monochrome page, quiet highlights</h2>
+        <p>
+          No competing accent chrome — just high-contrast paper and ink with five gentle highlight washes reserved for passages you want to keep.
+        </p>
+      </div>
+      <ul class="palette-list">
+        {OBSIDIAN_PALETTE.map((item) => (
+          <li>
+            <strong>{item.role}</strong>
+            <span>{item.description}</span>
+            {item.role === 'Five book highlights' && (
+              <div class="swatch-row" aria-label="Book highlight colors: yellow, blue, pink, orange, green">
+                <span class="swatch-dot" style="background: var(--hl-yellow)" title="Yellow"></span>
+                <span class="swatch-dot" style="background: var(--hl-blue)" title="Blue"></span>
+                <span class="swatch-dot" style="background: var(--hl-pink)" title="Pink"></span>
+                <span class="swatch-dot" style="background: var(--hl-orange)" title="Orange"></span>
+                <span class="swatch-dot" style="background: var(--hl-green)" title="Green"></span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="band" aria-labelledby="install-heading">
+      <div class="band-head">
+        <p class="eyebrow">Install</p>
+        <h2 id="install-heading">Add Yomi Reading to Obsidian</h2>
+      </div>
+      <ol class="install-steps">
+        {OBSIDIAN_INSTALL_STEPS.map((step) => <li set:html={step} />)}
+      </ol>
+      <div class="actions">
+        <a class="btn-primary" href={OBSIDIAN_STORE_URL} target="_blank" rel="noreferrer">View in Obsidian Store</a>
+        <a class="text-link" href={OBSIDIAN_REPO_URL} target="_blank" rel="noreferrer">Inspect on GitHub</a>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="faq-heading">
+      <div class="band-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-heading">Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        {OBSIDIAN_FAQ.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <YomiLabBand
+      heading="Complete your local reading workflow"
+      lead="Pair Yomi Reading in Obsidian with Yomi Reader's Markdown sync and Yomi Highlights' Markdown export — all local-only, all built by Yomi Lab."
+    />
+  </main>
+</Base>

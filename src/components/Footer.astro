@@ -1,0 +1,37 @@
+---
+import {
+  HIGHLIGHTS_URL,
+  OBSIDIAN_REPO_URL,
+  OBSIDIAN_STORE_URL,
+  READER_URL,
+  SUPPORT_EMAIL,
+  THEME_REPO_URL,
+  YOMILAB_GITHUB_URL,
+} from '../copy';
+---
+
+<footer class="site-footer">
+  <div>
+    <p class="footer-mark">Yomi Theme</p>
+    <p>Open-source reading themes by Yomi Lab.</p>
+  </div>
+  <div class="footer-cols">
+    <div>
+      <p class="footer-heading">Themes</p>
+      <a href="/">Overview</a>
+      <a href="/obsidian/">Yomi Reading for Obsidian</a>
+      <a href={OBSIDIAN_STORE_URL} target="_blank" rel="noreferrer">Obsidian Store</a>
+      <a href={OBSIDIAN_REPO_URL} target="_blank" rel="noreferrer">Obsidian Repo</a>
+      <a href={THEME_REPO_URL} target="_blank" rel="noreferrer">Theme Repo</a>
+    </div>
+    <div>
+      <p class="footer-heading">Yomi Lab</p>
+      <a href={READER_URL}>Yomi Reader</a>
+      <a href={HIGHLIGHTS_URL}>Yomi Highlights</a>
+      <a href={YOMILAB_GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a>
+      <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+  </div>
+  <p class="footer-note">MIT License © 2026 Yomi Lab.</p>
+</footer>

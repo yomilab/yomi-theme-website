@@ -1,0 +1,23 @@
+{
+  "name": "yomi-theme-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 5175",
+    "build": "astro check && astro build && node --test scripts/check-build.test.mjs",
+    "preview": "astro preview --host 127.0.0.1 --port 5175",
+    "social:image": "node scripts/make-social-image.mjs",
+    "test": "node --test scripts/check-copy.test.mjs",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "sharp": "^0.34.2",
+    "typescript": "^5.9.3"
+  }
+}

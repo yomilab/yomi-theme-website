@@ -1,0 +1,108 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProductShot from '../ProductShot.astro';
+import YomiLabBand from '../YomiLabBand.astro';
+import {
+  HOME_PILLARS,
+  OBSIDIAN_REPO_URL,
+  OBSIDIAN_STORE_URL,
+  SITE_ORIGIN,
+  THEME_REPO_URL,
+} from '../../copy';
+import {
+  obsidianThemeJsonLd,
+  organizationJsonLd,
+  websiteJsonLd,
+} from '../../lib/structuredData';
+import darkShot from '../../assets/shots/yomi-reading-dark.png';
+import lightShot from '../../assets/shots/yomi-reading-light.png';
+
+const site = Astro.site ?? SITE_ORIGIN;
+const [darkWebp, lightWebp] = await Promise.all([
+  getImage({ src: darkShot, width: 1280, format: 'webp' }),
+  getImage({ src: lightShot, width: 1280, format: 'webp' }),
+]);
+const screenshots = [
+  new URL(darkWebp.src, site).href,
+  new URL(lightWebp.src, site).href,
+];
+const jsonLd = [
+  obsidianThemeJsonLd({ screenshots }),
+  websiteJsonLd(),
+  organizationJsonLd(),
+];
+---
+
+<Base page="home" jsonLd={jsonLd}>
+  <main id="content">
+    <section class="intro">
+      <p class="eyebrow">Yomi Theme · Open Source</p>
+      <h1>Quiet themes made for <em>reading</em>.</h1>
+      <p class="lead">
+        A reading-first theme family by Yomi Lab — starting with <strong>Yomi Reading</strong> for Obsidian: pure white and true black canvases, a frosted macOS sidebar, and a narrow centered column that lets prose breathe.
+      </p>
+      <div class="actions">
+        <a class="btn-primary" href={OBSIDIAN_STORE_URL} target="_blank" rel="noreferrer">Install in Obsidian</a>
+        <a class="btn-secondary" href="/obsidian/">Yomi Reading details</a>
+        <a class="text-link" href={OBSIDIAN_REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="Yomi Reading dark mode preview">
+      <ProductShot
+        class="shot-hero"
+        src={darkShot}
+        alt="Yomi Reading for Obsidian in dark mode showing a frosted translucent macOS sidebar and a centered narrow English reading column on pure black"
+        caption="Yomi Reading for Obsidian — Dark mode"
+        eager
+      />
+    </section>
+
+    <section class="band" aria-labelledby="obsidian-section-heading">
+      <div class="band-head">
+        <p class="eyebrow">Available now · Obsidian</p>
+        <h2 id="obsidian-section-heading">Yomi Reading for Obsidian</h2>
+        <p>
+          Designed for essays, clipped articles, and book highlights without visual clutter. Explore the full <a class="text-link" href="/obsidian/">Obsidian theme guide, palette overview, and FAQ</a>.
+        </p>
+      </div>
+
+      <div class="showcase">
+        <ProductShot
+          src={lightShot}
+          alt="Yomi Reading for Obsidian in light mode showing a frosted translucent macOS sidebar and a centered narrow reading column on pure white"
+          caption="Light mode — pure white paper"
+          widths={[640, 960, 1280, 1800]}
+          sizes="(max-width: 980px) calc(100vw - 40px), 916px"
+        />
+      </div>
+
+      <ul class="pillar-grid">
+        {HOME_PILLARS.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="actions">
+        <a class="btn-primary" href="/obsidian/">Explore Yomi Reading</a>
+        <a class="text-link" href={OBSIDIAN_STORE_URL} target="_blank" rel="noreferrer">View on Obsidian Community Themes</a>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="next-heading">
+      <div class="band-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-heading">More apps and palettes ahead</h2>
+      </div>
+      <p class="note-strip">
+        Yomi Reading is our first shipped theme. The shared Yomi Theme palette and ports for code editors and reading apps are being developed openly in <a class="text-link" href={THEME_REPO_URL} target="_blank" rel="noreferrer">yomilab/yomi-theme</a>.
+      </p>
+    </section>
+
+    <YomiLabBand />
+  </main>
+</Base>

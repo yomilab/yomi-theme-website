@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .frame { stroke: #111315; }
+    .fill-left { fill: #111315; }
+    .line { stroke: #111315; }
+    @media (prefers-color-scheme: dark) {
+      .frame { stroke: #f2f4f5; }
+      .fill-left { fill: #f2f4f5; }
+      .line { stroke: #f2f4f5; }
+    }
+  </style>
+  <rect class="frame" x="3.5" y="4.5" width="25" height="23" rx="5" stroke-width="2.2" />
+  <path class="fill-left" d="M8.5 5.6H12V26.4H8.5C6.35 26.4 4.6 24.65 4.6 22.5V9.5C4.6 7.35 6.35 5.6 8.5 5.6Z" />
+  <line class="line" x1="16" y1="12" x2="24" y2="12" stroke-width="2.2" stroke-linecap="round" />
+  <line class="line" x1="16" y1="16.5" x2="24" y2="16.5" stroke-width="2.2" stroke-linecap="round" />
+  <line class="line" x1="16" y1="21" x2="21.5" y2="21" stroke-width="2.2" stroke-linecap="round" />
+</svg>

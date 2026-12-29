@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://theme.yomilab.app/sitemap-index.xml

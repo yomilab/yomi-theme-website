@@ -1,0 +1,28 @@
+---
+import { OBSIDIAN_STORE_URL, THEME_REPO_URL, type PageKey } from '../copy';
+
+interface Props {
+  page: PageKey;
+}
+
+const { page } = Astro.props;
+---
+
+<header class="site-header">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <a class="brand" href="/" aria-current={page === 'home' ? 'page' : undefined}>
+    <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="3.5" y="4.5" width="25" height="23" rx="5" stroke="currentColor" stroke-width="2.2" />
+      <path fill="currentColor" d="M8.5 5.6H12V26.4H8.5C6.35 26.4 4.6 24.65 4.6 22.5V9.5C4.6 7.35 6.35 5.6 8.5 5.6Z" />
+      <line x1="16" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="16" y1="16.5" x2="24" y2="16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="16" y1="21" x2="21.5" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
+    <span>Yomi Theme</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/obsidian/" aria-current={page === 'obsidian' ? 'page' : undefined}>Obsidian</a>
+    <a href={OBSIDIAN_STORE_URL} target="_blank" rel="noreferrer">Community Store</a>
+    <a href={THEME_REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
+  </nav>
+</header>

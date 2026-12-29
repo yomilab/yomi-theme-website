@@ -1,0 +1,25 @@
+# Yomi Theme
+
+Yomi Theme is an open-source family of reading-first themes built by Yomi Lab.
+
+Brand summary:
+
+- Free and open source (MIT license).
+- Designed for calm long-form reading across English and Chinese prose.
+- First release: Yomi Reading for Obsidian — pure white light mode and true black dark mode, frosted macOS sidebar vibrancy over a solid reading sheet, narrow centered column width, quiet dotted link underlines, and five gentle book-highlight colors.
+- Broader Yomi Theme color palette and additional editor/app ports are in progress.
+
+Official pages:
+
+- Website: https://theme.yomilab.app/
+- Yomi Reading for Obsidian: https://theme.yomilab.app/obsidian/
+- Obsidian Community Themes: https://community.obsidian.md/themes/yomi-reading
+- Obsidian theme repository: https://github.com/yomilab/yomi-theme-obsidian
+- Yomi Theme repository: https://github.com/yomilab/yomi-theme
+- Feedback: hello@yomilab.app
+
+More from Yomi Lab:
+
+- Yomi Reader (local-only RSS reader for macOS, Windows, and Linux): https://reader.yomilab.app/
+- Yomi Highlights (private Mac library for Apple Books, Kindle, Google Play Books, and PDF highlights): https://highlights.yomilab.app/
+- GitHub organization: https://github.com/yomilab
